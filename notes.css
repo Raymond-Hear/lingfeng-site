@@ -1,0 +1,63 @@
+.notes-stream, .notes-other {
+  --notes-gutter: clamp(16px, 3.2vw, 30px);
+}
+
+.notes-stream .page-intro { padding-inline: var(--notes-gutter); }
+.notes-stream .page-intro p { margin-bottom: 0; }
+.notes-stream .page-intro p + a { margin-top: 10px; }
+
+.notes-period {
+  position: relative;
+  padding: 16px var(--notes-gutter);
+  border-block: 1px solid var(--line);
+  background: var(--soft);
+}
+.notes-period h2, .notes-other h2 {
+  font: 700 21px/1.6 var(--serif);
+}
+.notes-period h2 { margin-inline-end: 7em; }
+.notes-archive summary {
+  position: absolute;
+  inset: 11px var(--notes-gutter) auto auto;
+  padding: 9px 2px;
+  color: var(--accent);
+  font-weight: 650;
+  cursor: pointer;
+}
+.notes-archive nav {
+  margin-top: 15px;
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+.notes-year { display: flex; align-items: baseline; gap: 12px; margin-top: 6px; }
+.notes-year > strong { color: var(--muted); font-size: 14px; }
+.notes-year > div { display: flex; flex-wrap: wrap; gap: 3px; }
+.notes-year a { padding: 6px 9px; border-radius: 6px; white-space: nowrap; }
+.notes-year a[aria-current="page"] { color: var(--accent); background: var(--paper); font-weight: 750; }
+.notes-year a:hover, .notes-archive summary:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.jike-note { padding: 23px var(--notes-gutter) 26px; }
+.jike-note + .jike-note, .notes-pager { border-top: 1px solid var(--line); }
+.jike-byline {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.jike-byline time { font-weight: 650; font-variant-numeric: tabular-nums; }
+.jike-byline time span { margin-left: 5px; font-weight: 400; }
+.jike-byline a { display: inline-flex; align-items: center; gap: 2px; }
+.jike-byline a:hover { color: var(--accent); }
+.jike-text {
+  margin-top: 10px;
+  font-size: 16px;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.jike-text a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.notes-pager { display: flex; flex-wrap: wrap; gap: 8px 16px; padding: 16px var(--notes-gutter); }
+.older-notes { margin-inline-start: auto; }
+.notes-other h2 { padding: 18px var(--notes-gutter); }

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="🔗 原文链接： OpenAI上线最新图像模型Images 2.5，实测下来有点意思......">
+  <meta name="theme-color" content="#fffefd">
+  <link rel="icon" type="image/jpeg" href="../profile.jpg">
+  <title>OpenAI上线最新图像模型Images 2.5，实测下来有点意思...... - 聆风的个人网站</title>
+  <link rel="stylesheet" href="../site.css?v=f2a168e1e454">
+  <link rel="stylesheet" href="../notes.css?v=f2a168e1e454">
+  <script defer src="../site.js?v=f2a168e1e454"></script>
+</head>
+<body>
+  <a href="#main" class="skip">跳到主要内容</a>
+  <header class="site-header"><div class="topbar">
+    <a class="wordmark" href="../index.html" aria-label="聆风首页"><img src="../profile.jpg" alt="" width="33" height="33">聆风</a>
+    <nav aria-label="主导航"><a href="../index.html"><span aria-hidden="true">🏠</span>动态</a><a href="../articles.html" aria-current="location"><span aria-hidden="true">📝</span>文章</a><a href="../notes.html"><span aria-hidden="true">💭</span>随想</a><a href="../works.html"><span aria-hidden="true">🧰</span>作品</a><a href="../journey.html"><span aria-hidden="true">🌱</span>商业化之路</a><a href="../shelf.html"><span aria-hidden="true">🎧</span>书影音</a><a href="../about.html"><span aria-hidden="true">👋</span>关于我</a></nav>
+    <button class="theme-toggle" hidden type="button" aria-label="切换深色模式"><span aria-hidden="true">☾</span></button>
+  </div></header>
+  <div class="shell"><main id="main"><article class="surface detail"><header class="page-intro"><a class="text-link back" href="../articles.html">← 返回文章</a>
+    <div class="byline">文章</div>
+    <h1>OpenAI上线最新图像模型Images 2.5，实测下来有点意思......</h1><p>🔗 原文链接： OpenAI上线最新图像模型Images 2.5，实测下来有点意思......</p></header>
+    <div class="prose"><p>🔗 原文链接： OpenAI上线最新图像模型Images 2.5，实测下来有点意思......</p><p>你好呀，我是聆风，好久不见！</p><p>昨天看到ChatGPT上线了最新的图片模型Images 2.5：</p><p>相比起Image 2.0，2.5的更新不仅强化了模型能力，而且 多轮编辑的一致性细节保持度、图像的逼真程度都有所强化 ；并且还 上新了草图、模板以及图片评论编辑等功能 。</p><p>当然，光看这些功能介绍是远远不够的，实际体验才是硬道理。我第一时间上手跑了好几种玩法，先挑一些比较有代表性的给大伙瞧瞧：</p><p>1. 逐帧图像生成</p><p>官方宣传片里，最先提到的就是多轮生成的一致性： 相比2.0，2.5就算在同一个对话里反复生成、来回修改，之前的结果也能保持住，位置和细节都不会乱掉。</p><p>▼ 官方介绍所用案例 ▼</p><p>但是光看官方的案例演示是不够的，咱们自己也来试试。</p><p>我从上面这个案例，发现可以让Images 2.5 生成多张连续的逐帧画面，再拼成一个GIF抽帧动图。而且这种抽帧动画还能很好地测试下2.5的连续一致性效果如何：</p><p>这是它生成出来的一组逐帧画面，每一帧都是独立的图片，动作上保持了连贯：</p><p>把这组画面按顺序拼起来，就得到了下面这个 GIF 动图：</p><p>但是可以看得出，画面有一点点的变色瑕疵。这是因为它每一次只能一次性生成10张图，我这里是生成了两三轮才拼出了这30帧，所以会有一点问题。这跟官方宣传的“多轮可以保持一致性”有一点点出入。</p><p>生成了多张图片之后，应该怎么做成会动的gif呢？其实你 只要将图片上传到CodeX或者WorkBuddy，让他拼成一个gif图就可以了 ；如果不想浪费额度，网上也有很多免费现成的多图拼接成Gif的网站，可以直接用：</p><p>2. 草图画布生成不同风格</p><p>第二个玩法用上了官方这次主推的 Sketch 功能。 不用会画画，在画布上随手涂个草图，它就能帮你生成完整的成品图。</p><p>我在画布上画了下面这个草图，线条很随意，就是先把自己想要的东西大概框出来：</p><p>画好草图之后，我让它用不同的风格来生成成品：</p><p>下面是它出的5个版本，效果还不错：</p><p>除此之外，我还看到有人已经开始拿它用来做视频封面了，我也试了一下：</p><p>效果不错！人物位置、道具位置、文字效果，都有按照我画的图来生成，这样手绘草图做封面，真的能方便很多。</p><p>3.多轮生图质量</p><p>早在Image 2刚出来不久，我就发现了经过多轮对话修改后的图片效果，会出现比较严重的摩尔纹：</p><p>这页PPT就是我用Image 2.0做的， 可以看出生成的人物脸部的摩尔纹非常严重 ：</p><p>所以，我现在就想来看看这个问题是否已解决：</p><p>效果确实有所改善：</p><p>好了，以上就是我目前测试到的一些案例，你觉得如何呢？欢迎在评论区留下你的新发现！</p><p>后续有了新的测试结果或新玩法，我也会继续在咱公众号 @聆风Raymond 更新的，欢迎 持续 关注！</p></div></article></main><aside class="side">
+    <section class="focus-panel"><h2><span class="focus-dot" aria-hidden="true"></span>最近在做</h2><p>我在琢磨，一个自己用得顺手的工具，怎么找到同样需要它的人。</p><a href="../journey.html" class="text-link">看我的商业化之路 <span aria-hidden="true">↗</span></a></section>
+    <nav class="side-links" aria-label="浏览栏目"><h2>随便逛逛</h2>
+      <a href="../works.html"><span><strong>作品</strong><small>我做的网站、工具和表情包</small></span><span aria-hidden="true">↗</span></a><a href="../articles.html"><span><strong>文章</strong><small>写完整的文章</small></span><span aria-hidden="true">↗</span></a><a href="../weekly.html"><span><strong>自由周报</strong><small>一周的记录</small></span><span aria-hidden="true">↗</span></a><a href="../shelf.html"><span><strong>书影音</strong><small>读过、听过、看过的</small></span><span aria-hidden="true">↗</span></a>
+    </nav>
+    <p class="side-credit">© 2026 聆风</p>
+  </aside></div>
+  
+  <div class="corner-tools">
+    <button type="button" class="back-to-top" aria-label="回到顶部" title="回到顶部" hidden><span aria-hidden="true">↑</span></button>
+    <div class="music-widget" hidden>
+      <button type="button" class="music-toggle" aria-label="音乐" aria-pressed="false" title="播放音乐">
+        <span aria-hidden="true">♪</span>
+      </button>
+      <div class="music-frame" aria-hidden="true" data-player="https://music.163.com/outchain/player?type=2&amp;id=3321299634&amp;auto=1&amp;height=66"></div>
+    </div>
+    <div class="mascot-dock">
+      <span class="mascot-sprite" aria-hidden="true">
+      <img class="mascot-frames" src="../mascot-run.webp" alt="" width="384" height="256" draggable="false">
+    </span>
+      <button type="button" class="mascot-switch" aria-label="跑步光标" aria-pressed="false" hidden></button>
+    </div>
+  </div>
+  <div class="mascot-cursor" aria-hidden="true" hidden>
+    <span class="mascot-target"></span>
+    <span class="mascot-runner"><span class="mascot-sprite" aria-hidden="true">
+      <img class="mascot-frames" src="../mascot-run.webp" alt="" width="384" height="256" draggable="false">
+    </span><span class="mascot-heart">♥</span></span>
+  </div>
+</body>
+</html>
