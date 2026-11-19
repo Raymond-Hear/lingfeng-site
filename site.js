@@ -108,6 +108,24 @@ function initializePageInteractions() {
   pageInteractions?.abort();
   pageInteractions = new AbortController();
   const { signal } = pageInteractions;
+  const more = document.querySelector('.more-nav');
+  if (more) {
+    document.addEventListener('pointerdown', (event) => {
+      if (more.open && !more.contains(event.target)) more.open = false;
+    }, { signal });
+    more.addEventListener('focusout', (event) => {
+      if (event.relatedTarget && !more.contains(event.relatedTarget)) more.open = false;
+    });
+    more.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && more.open) {
+        more.open = false;
+        more.querySelector('summary').focus();
+      }
+    });
+    more.addEventListener('click', (event) => {
+      if (event.target.closest('a')) more.open = false;
+    });
+  }
   document.querySelectorAll('.wechat').forEach((item) => initializeWeChat(item, signal));
   document.querySelectorAll('[data-filter-region]').forEach((region) => initializeFilter(region, signal));
 }
@@ -375,6 +393,7 @@ function initializeSiteNavigation() {
       // Only replace the page content and links. Moving the music iframe reloads it.
       shell.replaceWith(nextShell);
       nav.replaceWith(nextNav);
+      wordmark.ariaCurrent = page.querySelector('.wordmark')?.ariaCurrent ?? null;
       footer?.remove();
       footer = page.querySelector('.wide-footer');
       if (footer) nextShell.after(footer);
