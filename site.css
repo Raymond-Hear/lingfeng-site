@@ -336,6 +336,48 @@ html.mascot-cursor-active, html.mascot-cursor-active * { cursor: none; }
 .mascot-cursor[data-facing-left] .mascot-sprite { scale: -1 1; }
 .mascot-heart { position: absolute; top: 6px; right: -4px; opacity: 0; color: var(--accent); font: 700 16px/1 sans-serif; }
 .mascot-cursor[data-edge-x] .mascot-heart { right: auto; left: -4px; }
+.status-panel {
+  max-width: 650px; margin-inline: auto; padding: clamp(28px, 5vw, 56px);
+  text-align: center;
+}
+.status-panel h1 { font: 750 clamp(29px, 5vw, 43px)/1.35 var(--serif); text-wrap: balance; }
+.status-panel p { margin-top: 9px; color: var(--muted); font-size: 16px; }
+.status-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 24px; }
+.status-actions a {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 7px 18px;
+  border: 1px solid var(--line); border-radius: 8px; font-weight: 700;
+}
+.status-actions a:hover { background: var(--soft); color: var(--accent); }
+.status-actions a:first-child { border-color: var(--brand); background: var(--brand); color: var(--brand-ink); }
+.status-actions a:first-child:hover { border-color: var(--brand-hover); background: var(--brand-hover); }
+.status-construction { position: relative; overflow: hidden; }
+.status-construction::before {
+  content: ''; position: absolute; inset: 0 0 auto; height: 8px;
+  background: repeating-linear-gradient(-45deg, var(--wash) 0 12px, var(--soft) 12px 24px);
+}
+.lost-illustration {
+  position: relative; display: grid; place-items: center; width: min(100%, 438px);
+  height: clamp(140px, 28vw, 200px); margin: 0 auto 22px;
+  border-radius: 13px; overflow: hidden; background: var(--soft);
+}
+.lost-number {
+  margin-bottom: 24px; color: var(--accent);
+  font: 750 clamp(78px, 17vw, 136px)/1 var(--serif); letter-spacing: -.055em;
+}
+.lost-trail { position: absolute; inset: auto 9% 15px; border-bottom: 2px dashed var(--line); }
+.lost-trail .mascot-sprite {
+  --lost-runner-size: clamp(48px, 11vw, 72px);
+  position: absolute; bottom: 0; left: calc(100% - var(--lost-runner-size));
+  width: var(--lost-runner-size); height: var(--lost-runner-size);
+}
+@keyframes lost-run {
+  from { left: 0; }
+  to { left: calc(100% - var(--lost-runner-size)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lost-trail .mascot-sprite { animation: lost-run 1.62s ease-out both; }
+  .lost-trail .mascot-frames { animation: mascot-stride .54s steps(1, end) 3; }
+}
 @keyframes mascot-stride {
   0%, 100% { transform: translate(0, 0); }
   16.667% { transform: translate(-33.3333%, 0); }
