@@ -1,0 +1,16 @@
+.prose strong,
+.prose strong a {
+  color: #c23330;
+}
+
+.article-illustration {
+  max-width: 680px;
+  margin: 26px auto 34px;
+}
+
+.article-illustration img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: grayscale(1);
+}
