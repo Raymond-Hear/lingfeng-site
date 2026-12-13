@@ -3,69 +3,97 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="我是聆风。平时写文章，也爱把自己遇到的小麻烦做成工具。">
-  <meta name="theme-color" content="#fffefd">
+  <title>关于我 · 聆风的个人网站</title>
+  <meta name="description" content="我做过运营，现在写文章、做工具和 Skill。遇到一个总要重复做的事，我就琢磨能不能做个工具。这里有我做过的东西，也有我试着把它们做成一门小生意的记录。">
+  <meta name="theme-color" content="#fcfbf6">
+  <meta name="author" content="聆风">
+  <link rel="canonical" href="https://lingfengya.cn/about.html">
+  <meta property="og:url" content="https://lingfengya.cn/about.html">
+  <meta property="og:title" content="关于我 · 聆风的个人网站">
+  <meta property="og:description" content="我做过运营，现在写文章、做工具和 Skill。遇到一个总要重复做的事，我就琢磨能不能做个工具。这里有我做过的东西，也有我试着把它们做成一门小生意的记录。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:image" content="https://lingfengya.cn/hill.webp">
+  <link rel="alternate" type="application/rss+xml" title="聆风的文章" href="feed.xml">
   <link rel="icon" type="image/jpeg" href="profile.jpg">
-  <title>关于我 - 聆风的个人网站</title>
-  <link rel="stylesheet" href="site.css?v=6923c1294a70">
-  <link rel="stylesheet" href="notes.css?v=6af497c4fb22">
-  <script defer src="site.js?v=6af497c4fb22"></script>
+  <script src="theme.js?v=274eb1613747"></script>
+  <link rel="stylesheet" href="site.css?v=274eb1613747">
+  <link rel="stylesheet" href="notes.css?v=274eb1613747">
+  <link rel="stylesheet" href="article.css?v=274eb1613747">
+  <link rel="stylesheet" href="search.css?v=274eb1613747">
+  <script defer src="site.js?v=274eb1613747"></script>
+  <script defer src="search.js?v=274eb1613747"></script>
 </head>
 <body>
   <a href="#main" class="skip">跳到主要内容</a>
-  <header class="site-header"><div class="topbar">
-    <a class="wordmark" href="index.html" aria-label="聆风首页"><img src="profile.jpg" alt="" width="33" height="33">聆风</a>
-    <nav aria-label="主导航"><a href="works.html"><span aria-hidden="true">🧰</span>作品</a><a href="articles.html"><span aria-hidden="true">📝</span>文章</a><a href="notes.html"><span aria-hidden="true">💭</span>随想</a><a href="weekly.html"><span aria-hidden="true">🗓️</span>自由周报</a><a href="journey.html"><span aria-hidden="true">🌱</span>商业化之路</a>
-      <details class="more-nav"><summary>更多</summary>
-        <div class="more-links"><a href="shelf.html"><span aria-hidden="true">🎧</span>书影音</a><a href="about.html" aria-current="page"><span aria-hidden="true">👋</span>关于我</a></div>
+  <header class="site-header"><div class="wrap topbar">
+    <a class="wordmark" href="index.html" aria-label="聆风首页"><img src="profile.jpg" alt="" width="38" height="38">聆风</a>
+    <nav aria-label="主导航">
+      <div class="desktop-links"><a href="index.html">首页</a><a href="articles.html">文章</a><a href="works.html">作品</a><a href="notes.html">随想</a><a href="journey.html">商业化之路</a></div>
+      <details class="more-nav"><summary aria-controls="more-links"><span>更多</span><svg aria-hidden="true" class="ico i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg><svg aria-hidden="true" class="ico i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h20M2 12h20M2 18h20"/></svg><span class="visually-hidden">栏目</span></summary>
+        <div class="more-links" id="more-links"><div><a href="index.html">首页</a><a href="articles.html">文章</a><a href="works.html">作品</a><a href="notes.html">随想</a><a href="journey.html">商业化之路</a></div><a href="index.html#questions">沿着问题读</a><a href="about.html" aria-current="page">关于我</a><a href="weekly.html">自由周报</a><a href="shelf.html">书影音</a></div>
       </details>
     </nav>
-    <button class="theme-toggle" hidden type="button" aria-label="切换深色模式"><span aria-hidden="true">☾</span></button>
-  </div></header>
-  <div class="shell"><main id="main"><section class="surface page-intro"><a class="text-link back" href="index.html">← 返回动态</a><h1>关于我</h1><p>我做过运营，现在写文章、做工具和 Skill。遇到一个总要重复做的事，我就琢磨能不能做个工具。这里有我做过的东西，也有我试着把它们做成一门小生意的记录。</p><nav class="profile-links" aria-label="联系方式和其他主页">
-      <div class="wechat">
-        <button type="button" class="profile-link" aria-label="公众号：聆风Raymond，查看二维码" aria-controls="wechat-qr" aria-expanded="false"><img class="brand-icon brand-wechat" src="brand-wechat.png" alt="" width="17" height="17">公众号</button>
-        <div class="wechat-card" id="wechat-qr" hidden><img src="wechat-qr.jpg" alt="微信公众号聆风Raymond的扫码关注二维码" width="344" height="344"><p>微信扫码关注 · 聆风Raymond</p></div>
+    <div class="tools">
+      <button class="search-toggle" type="button" hidden aria-label="搜索全站" title="搜索全站 (Ctrl / ⌘ + K)"><svg aria-hidden="true" class="ico i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7.2 7.2 0 1 1-14.4 0A7.2 7.2 0 0 1 17 10Zm-2 5 6 6"/></svg></button>
+      <button class="theme-toggle" hidden type="button" aria-label="切换深色模式"><svg aria-hidden="true" class="ico i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.7 14.3A9 9 0 0 1 9.7 3.2a9.1 9.1 0 1 0 11 11.1Z"/></svg><svg aria-hidden="true" class="ico i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg></button>
+      <div class="music-widget" hidden>
+        <button type="button" class="music-toggle" aria-label="音乐" aria-pressed="false" title="播放音乐">
+          <span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        </button>
+        <div class="music-frame" aria-hidden="true" data-player="https://music.163.com/outchain/player?type=2&amp;id=3321299634&amp;auto=1&amp;height=66"></div>
       </div>
-      <a class="profile-link" href="https://github.com/Raymond-Hear" target="_blank" rel="noopener noreferrer"><img class="brand-icon brand-github" src="brand-github.svg" alt="" width="17" height="17">GitHub</a><a class="profile-link" href="https://youmind.com/zh-CN/skills/bio/e9e61a19-9564-4a74-9b78-2dbba0667e05" target="_blank" rel="noopener noreferrer"><img class="brand-icon brand-youmind" src="brand-youmind.svg" alt="" width="17" height="17">YouMind</a><a class="profile-link" href="works.html#github"><img class="brand-icon brand-github" src="brand-github.svg" alt="" width="17" height="17">开源项目</a><a class="profile-link" href="https://okjk.co/DK64fM" target="_blank" rel="noopener noreferrer"><img class="brand-icon brand-jike" src="brand-jike.png" alt="" width="17" height="17">即刻</a><a class="profile-link" href="https://t.zsxq.com/40wRF" target="_blank" rel="noopener noreferrer"><img class="brand-icon brand-zsxq" src="brand-zsxq.png" alt="" width="17" height="17">知识星球</a>
-      <a class="profile-link" href="mailto:heylingfeng@111.com" aria-label="邮箱 heylingfeng@111.com"><span class="mail-icon" aria-hidden="true">✉</span>heylingfeng@111.com</a>
+    </div>
+  </div></header>
+  <div class="shell" data-section="about"><main id="main"><section class="surface about"><div class="identity"><img class="avatar portrait" src="profile.jpg" alt="" width="108" height="108">
+        <div><h1>聆风 <em>Raymond</em></h1><p>小步快跑，快速迭代</p></div></div>
+        <p>我做过运营，现在写文章、做工具和 Skill。遇到一个总要重复做的事，我就琢磨能不能做个工具。这里有我做过的东西，也有我试着把它们做成一门小生意的记录。</p><p>我在琢磨，一个自己用得顺手的工具，怎么找到同样需要它的人。 <a class="text-link" href="journey.html">商业化之路 <svg aria-hidden="true" class="ico i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></p>
+        <nav class="profile-links" aria-label="联系方式和其他主页">
+      <div class="wechat">
+        <button type="button" class="profile-link" title="微信公众号" aria-label="公众号：聆风Raymond，查看二维码" aria-controls="wechat-qr" aria-expanded="false"><svg aria-hidden="true" class="ico i-wechat" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M9 2C-1 2-3 12 4 15l-1 3 4-2 2 .1C7 11 12 7 17 7 16 4 13 2 9 2M5 7a1.1 1.1 0 1 0 2.2 0A1.1 1.1 0 1 0 5 7M11 7a1.1 1.1 0 1 0 2.2 0A1.1 1.1 0 1 0 11 7M17 8.3c8 0 9.5 8 4 11l.7 2.4-3.1-1.5C8 22 6 8.3 17 8.3M13.6 13a.95.95 0 1 0 1.9 0 .95.95 0 1 0-1.9 0M18.5 13a.95.95 0 1 0 1.9 0 .95.95 0 1 0-1.9 0"/></svg>公众号</button>
+        <div class="wechat-card" id="wechat-qr" role="group" aria-labelledby="wechat-qr-caption" tabindex="0" hidden><img loading="lazy" src="wechat-qr.jpg" alt="微信公众号聆风Raymond的扫码关注二维码" width="344" height="344"><p id="wechat-qr-caption">微信扫码关注 · 聆风Raymond</p></div>
+      </div>
+      <a class="profile-link" title="GitHub" href="https://github.com/Raymond-Hear" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="ico i-github" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M12 .9a11.4 11.4 0 0 0-3.6 22.2c.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.7.4-1.2.8-1.5-2.6-.3-5.3-1.3-5.3-5.7 0-1.2.5-2.2 1.2-3-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1A11 11 0 0 1 15 6.7c2.2-1.4 3.2-1 3.2-1 .6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3 0 4.4-2.7 5.4-5.3 5.7.4.3.8 1.1.8 2.1v3c0 .3.2.6.8.5A11.4 11.4 0 0 0 12 .9Z"/></svg>GitHub</a><a class="profile-link" title="YouMind" href="https://youmind.com/zh-CN/skills/bio/e9e61a19-9564-4a74-9b78-2dbba0667e05" target="_blank" rel="noopener noreferrer"><img class="brand-icon brand-youmind" src="brand-youmind.svg" alt="" width="19" height="19">YouMind</a><a class="profile-link" href="works.html#github"><svg aria-hidden="true" class="ico i-github" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M12 .9a11.4 11.4 0 0 0-3.6 22.2c.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.7.4-1.2.8-1.5-2.6-.3-5.3-1.3-5.3-5.7 0-1.2.5-2.2 1.2-3-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1A11 11 0 0 1 15 6.7c2.2-1.4 3.2-1 3.2-1 .6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3 0 4.4-2.7 5.4-5.3 5.7.4.3.8 1.1.8 2.1v3c0 .3.2.6.8.5A11.4 11.4 0 0 0 12 .9Z"/></svg>开源项目</a><a class="profile-link" title="即刻" href="https://okjk.co/DK64fM" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="ico i-jike" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M12 2h5v12q0 8-9 9L5 19q7-1 7-6zm7 0h3v10h-3z"/></svg>即刻</a><a class="profile-link" title="知识星球" href="https://t.zsxq.com/40wRF" target="_blank" rel="noopener noreferrer"><img class="brand-icon brand-zsxq" src="brand-zsxq.png" alt="" width="19" height="19">知识星球</a>
+      <a class="profile-link" title="heylingfeng@111.com" href="mailto:heylingfeng@111.com" aria-label="邮箱 heylingfeng@111.com"><svg aria-hidden="true" class="ico i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2Zm-1 2L12 13l9-6.5"/></svg>heylingfeng@111.com</a>
     </nav></section><section class="surface directory" id="shares" aria-labelledby="shares-title">
       <div class="section-heading"><h2 id="shares-title"><span>我在野生运营</span><span>讲过的三场分享</span></h2></div>
-      <ul class="share-list"><li>
-        <div><h3><a class="" href="https://mp.weixin.qq.com/s/s7fwTPjfaucihGuS2CvqYA" target="_blank" rel="noopener noreferrer">两本书，怎么变成了付费榜上的两个 Skill？ <svg class="external-arrow" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11 11 5M5.5 5H11v5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h3>
+      <ul class="share-list"><li><div class="share-content">
+        <div><h3><a class="" href="https://mp.weixin.qq.com/s/s7fwTPjfaucihGuS2CvqYA" target="_blank" rel="noopener noreferrer">两本书，怎么变成了付费榜上的两个 Skill？&nbsp;<svg class="external-arrow" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11 11 5M5.5 5H11v5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h3>
         <p>我把书里找方向、找天赋的方法做成 AI 工具，讲讲从读完书到有人付费的过程。</p></div>
-        <time datetime="2026-09">2026.09</time>
-      </li><li>
-        <div><h3><a class="" href="https://mp.weixin.qq.com/s/59hO58DOBcL9oNYNnce7tA" target="_blank" rel="noopener noreferrer">普通人的第一堂 Agent 课 <svg class="external-arrow" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11 11 5M5.5 5H11v5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h3>
+        <div class="share-meta">
+          <span class="share-tag">skill</span>
+          <time datetime="2026-09">2026.09</time>
+        </div>
+      </div></li><li><div class="share-content">
+        <div><h3><a class="" href="https://mp.weixin.qq.com/s/59hO58DOBcL9oNYNnce7tA" target="_blank" rel="noopener noreferrer">普通人的第一堂 Agent 课&nbsp;<svg class="external-arrow" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11 11 5M5.5 5H11v5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h3>
         <p>我从怎么挑工具讲起，带你跟着案例搭出自己的第一个智能体。</p></div>
-        <time datetime="2025-06">2025.06</time>
-      </li><li>
-        <div><h3><a class="" href="https://mp.weixin.qq.com/s/8O22FV-we9cy61ks8_sBOg" target="_blank" rel="noopener noreferrer">我怎么用 DeepSeek 和飞书表格做选题、写脚本 <svg class="external-arrow" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11 11 5M5.5 5H11v5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h3>
+        <div class="share-meta">
+          <span class="share-tag">Agent</span>
+          <time datetime="2025-06">2025.06</time>
+        </div>
+      </div></li><li><div class="share-content">
+        <div><h3><a class="" href="https://mp.weixin.qq.com/s/8O22FV-we9cy61ks8_sBOg" target="_blank" rel="noopener noreferrer">我怎么用 DeepSeek 和飞书表格做选题、写脚本&nbsp;<svg class="external-arrow" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11 11 5M5.5 5H11v5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h3>
         <p>一次要处理几十条内容，我就把提示词放进表格里，省去逐条打开对话的工夫。</p></div>
-        <time datetime="2025-03">2025.03</time>
-      </li></ul>
-    </section></main><aside class="side">
-    <section class="focus-panel"><h2><span class="focus-dot" aria-hidden="true"></span>最近在做</h2><p>我在琢磨，一个自己用得顺手的工具，怎么找到同样需要它的人。</p><a href="journey.html" class="text-link">看我的商业化之路 <span aria-hidden="true">↗</span></a></section>
-    <nav class="side-links" aria-label="浏览栏目"><h2>随便逛逛</h2>
-      <a href="works.html"><span><strong>作品</strong><small>我做的网站、工具和表情包</small></span><span aria-hidden="true">↗</span></a><a href="articles.html"><span><strong>文章</strong><small>写完整的文章</small></span><span aria-hidden="true">↗</span></a><a href="weekly.html"><span><strong>自由周报</strong><small>一周的记录</small></span><span aria-hidden="true">↗</span></a><a href="shelf.html"><span><strong>书影音</strong><small>读过、听过、看过的</small></span><span aria-hidden="true">↗</span></a>
-    </nav>
-    <p class="side-credit">© 2026 聆风</p>
-  </aside></div>
-  
-  <div class="corner-tools">
-    <button type="button" class="back-to-top" aria-label="回到顶部" title="回到顶部" hidden><span aria-hidden="true">↑</span></button>
-    <div class="music-widget" hidden>
-      <button type="button" class="music-toggle" aria-label="音乐" aria-pressed="false" title="播放音乐">
-        <span aria-hidden="true">♪</span>
-      </button>
-      <div class="music-frame" aria-hidden="true" data-player="https://music.163.com/outchain/player?type=2&amp;id=3321299634&amp;auto=1&amp;height=66"></div>
-    </div>
-    <div class="mascot-dock">
-      <span class="mascot-sprite" aria-hidden="true">
+        <div class="share-meta">
+          <span class="share-tag">大模型</span>
+          <time datetime="2025-03">2025.03</time>
+        </div>
+      </div></li></ul>
+    </section></main></div>
+  <footer class="wide-footer"><div class="wrap footer-inner">
+    <span>© 2026 聆风 · Raymond</span>
+    <nav aria-label="其他栏目"><a href="about.html" aria-current="page">关于我</a><a href="weekly.html">自由周报</a><a href="shelf.html">书影音</a><a href="feed.xml" class="rss" aria-label="RSS 订阅文章"><svg aria-hidden="true" class="ico i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9M6 19a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"/></svg>RSS</a><a href="mailto:heylingfeng@111.com">联系我</a></nav>
+    <div class="signature"><p>小步快跑，快速迭代</p>
+      <div class="mascot-dock">
+        <span class="mascot-sprite" aria-hidden="true">
       <img class="mascot-frames" src="mascot-run.webp" alt="" width="384" height="256" draggable="false">
     </span>
-      <button type="button" class="mascot-switch" aria-label="跑步光标" aria-pressed="false" hidden></button>
+        <button type="button" class="mascot-switch" aria-label="跑步光标" aria-pressed="false" hidden></button>
+      </div>
     </div>
+  </div></footer>
+  <div class="corner-tools">
+    <button type="button" class="back-to-top" aria-label="回到顶部" title="回到顶部" hidden><svg aria-hidden="true" class="ico i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V4m-7 7 7-7 7 7"/></svg></button>
   </div>
   <div class="mascot-cursor" aria-hidden="true" hidden>
     <span class="mascot-target"></span>

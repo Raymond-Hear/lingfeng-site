@@ -1,16 +1,29 @@
-.prose strong,
-.prose strong a {
-  color: #c23330;
+.detail { max-width:735px; margin:auto }
+.detail .page-intro { padding-bottom:32px; border-bottom:1px solid var(--line) }
+.detail .byline { margin-block:20px 10px; color:var(--accent) }
+.detail h1 { font-size:clamp(29px,3vw,43px); line-height:1.48; letter-spacing:0; text-wrap:balance }
+.prose { font-size:18px; line-height:2.02; letter-spacing:.02em }
+.prose h2 { margin:2em 0 .9em; font-size:1.48em }
+.prose p { margin:1.3em 0; white-space:pre-wrap }
+.prose strong { color:var(--accent) }
+.prose a { text-decoration:underline; text-underline-offset:5px }
+.article-illustration { margin:35px 0 }
+.article-illustration img { width:100%; height:auto; border-radius:var(--radius) }
+.detail footer { display:flex; justify-content:space-between; border-top:1px solid var(--line); margin-top:44px; padding-top:22px }
+@media(max-width:680px) {
+ .prose { font-size:17px; letter-spacing:0; line-height:1.98 }
+ .prose h2 { font-size:1.34em }
+ .detail .byline { margin-top:8px }
 }
 
-.article-illustration {
-  max-width: 680px;
-  margin: 26px auto 34px;
-}
-
-.article-illustration img {
-  display: block;
-  width: 100%;
-  height: auto;
-  filter: grayscale(1);
+.chapters { padding:14px 20px; background:var(--soft); border-radius:var(--radius); margin-bottom:36px }
+.chapters summary { display:flex; align-items:center; justify-content:space-between; font-size:15px; font-weight:600; color:var(--accent) }
+.chapters[open] summary .ico { transform:rotate(180deg) }
+.chapters nav { display:grid; margin-top:10px }
+.chapters a { padding:10px 0; border-top:1px solid var(--line); font-size:15px }
+@supports (animation-timeline:scroll()) {
+  @media(prefers-reduced-motion:no-preference) {
+    .detail::after { content:''; position:fixed; inset:0 auto auto 0; width:100%; height:3px; z-index:10; transform-origin:0; background:var(--accent); animation:progress linear both; animation-timeline:scroll(root) }
+    @keyframes progress { from { transform:scaleX(0) } to { transform:scaleX(1) } }
+  }
 }

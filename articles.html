@@ -3,82 +3,129 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>文章 · 聆风的个人网站</title>
   <meta name="description" content="把一些想明白的事，写完整。">
-  <meta name="theme-color" content="#fffefd">
+  <meta name="theme-color" content="#fcfbf6">
+  <meta name="author" content="聆风">
+  <link rel="canonical" href="https://lingfengya.cn/articles.html">
+  <meta property="og:url" content="https://lingfengya.cn/articles.html">
+  <meta property="og:title" content="文章 · 聆风的个人网站">
+  <meta property="og:description" content="把一些想明白的事，写完整。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:image" content="https://lingfengya.cn/hill.webp">
+  <link rel="alternate" type="application/rss+xml" title="聆风的文章" href="feed.xml">
   <link rel="icon" type="image/jpeg" href="profile.jpg">
-  <title>文章 - 聆风的个人网站</title>
-  <link rel="stylesheet" href="site.css?v=6923c1294a70">
-  <link rel="stylesheet" href="notes.css?v=6af497c4fb22">
-  <script defer src="site.js?v=6af497c4fb22"></script>
+  <script src="theme.js?v=274eb1613747"></script>
+  <link rel="stylesheet" href="site.css?v=274eb1613747">
+  <link rel="stylesheet" href="notes.css?v=274eb1613747">
+  <link rel="stylesheet" href="article.css?v=274eb1613747">
+  <link rel="stylesheet" href="search.css?v=274eb1613747">
+  <script defer src="site.js?v=274eb1613747"></script>
+  <script defer src="search.js?v=274eb1613747"></script>
 </head>
 <body>
   <a href="#main" class="skip">跳到主要内容</a>
-  <header class="site-header"><div class="topbar">
-    <a class="wordmark" href="index.html" aria-label="聆风首页"><img src="profile.jpg" alt="" width="33" height="33">聆风</a>
-    <nav aria-label="主导航"><a href="works.html"><span aria-hidden="true">🧰</span>作品</a><a href="articles.html" aria-current="page"><span aria-hidden="true">📝</span>文章</a><a href="notes.html"><span aria-hidden="true">💭</span>随想</a><a href="weekly.html"><span aria-hidden="true">🗓️</span>自由周报</a><a href="journey.html"><span aria-hidden="true">🌱</span>商业化之路</a>
-      <details class="more-nav"><summary>更多</summary>
-        <div class="more-links"><a href="shelf.html"><span aria-hidden="true">🎧</span>书影音</a><a href="about.html"><span aria-hidden="true">👋</span>关于我</a></div>
+  <header class="site-header"><div class="wrap topbar">
+    <a class="wordmark" href="index.html" aria-label="聆风首页"><img src="profile.jpg" alt="" width="38" height="38">聆风</a>
+    <nav aria-label="主导航">
+      <div class="desktop-links"><a href="index.html">首页</a><a href="articles.html" aria-current="page">文章</a><a href="works.html">作品</a><a href="notes.html">随想</a><a href="journey.html">商业化之路</a></div>
+      <details class="more-nav"><summary aria-controls="more-links"><span>更多</span><svg aria-hidden="true" class="ico i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg><svg aria-hidden="true" class="ico i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h20M2 12h20M2 18h20"/></svg><span class="visually-hidden">栏目</span></summary>
+        <div class="more-links" id="more-links"><div><a href="index.html">首页</a><a href="articles.html" aria-current="page">文章</a><a href="works.html">作品</a><a href="notes.html">随想</a><a href="journey.html">商业化之路</a></div><a href="index.html#questions">沿着问题读</a><a href="about.html">关于我</a><a href="weekly.html">自由周报</a><a href="shelf.html">书影音</a></div>
       </details>
     </nav>
-    <button class="theme-toggle" hidden type="button" aria-label="切换深色模式"><span aria-hidden="true">☾</span></button>
+    <div class="tools">
+      <button class="search-toggle" type="button" hidden aria-label="搜索全站" title="搜索全站 (Ctrl / ⌘ + K)"><svg aria-hidden="true" class="ico i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7.2 7.2 0 1 1-14.4 0A7.2 7.2 0 0 1 17 10Zm-2 5 6 6"/></svg></button>
+      <button class="theme-toggle" hidden type="button" aria-label="切换深色模式"><svg aria-hidden="true" class="ico i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.7 14.3A9 9 0 0 1 9.7 3.2a9.1 9.1 0 1 0 11 11.1Z"/></svg><svg aria-hidden="true" class="ico i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg></button>
+      <div class="music-widget" hidden>
+        <button type="button" class="music-toggle" aria-label="音乐" aria-pressed="false" title="播放音乐">
+          <span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        </button>
+        <div class="music-frame" aria-hidden="true" data-player="https://music.163.com/outchain/player?type=2&amp;id=3321299634&amp;auto=1&amp;height=66"></div>
+      </div>
+    </div>
   </div></header>
-  <div class="shell shell-wide"><main id="main"><section class="article-index" data-filter-region>
+  <div class="shell" data-section="articles"><main id="main"><section class="article-index" data-filter-region>
       <header class="article-intro"><h1>文章</h1><p>把一些想明白的事，写完整。</p></header>
       <div class="filters" role="group" aria-label="按主题筛选文章" data-filter-menu="topic" hidden>
-      <button type="button" data-filter="" aria-pressed="true">全部</button><button type="button" data-filter="聆风随笔" aria-pressed="false">聆风随笔</button><button type="button" data-filter="AI应用" aria-pressed="false">AI应用</button><button type="button" data-filter="小技巧" aria-pressed="false">小技巧</button><button type="button" data-filter="个人商业化" aria-pressed="false">个人商业化</button><button type="button" data-filter="运营思维" aria-pressed="false">运营思维</button>
+      <button type="button" data-filter="" aria-pressed="true">全部</button><button type="button" data-filter="个人商业化" aria-pressed="false">个人商业化</button><button type="button" data-filter="聆风随笔" aria-pressed="false">聆风随笔</button><button type="button" data-filter="AI应用" aria-pressed="false">AI应用</button><button type="button" data-filter="小技巧" aria-pressed="false">小技巧</button><button type="button" data-filter="运营思维" aria-pressed="false">运营思维</button>
     </div>
-      <div class="reading-grid"><article class="reading-item" data-filter-item="个人商业化">
-      <div class="reading-meta"><a href="articles.html?topic=%E4%B8%AA%E4%BA%BA%E5%95%86%E4%B8%9A%E5%8C%96">#个人商业化</a><time datetime="2026-12-07">2026.12.07</time></div>
-      <h2><a href="entry/knowledge-product.html">没有业务和自由现金流的一人公司，算什么公司？</a></h2>
-      <p class="reading-summary">离开职场后，我第一次从零验证一门生意。做了不少东西之后，我重新审视那条个人商业化公式，也开始追问什么样的业务能持续产生自由现金流。</p>
+      <p class="visually-hidden" data-filter-status role="status"></p>
+        <div class="reading-grid"><article class="reading-item" data-filter-item="个人商业化">
+      <div class="story-art"><img src="story-0.webp" width="534" height="352" alt="" loading="lazy"></div>
+      <div class="story-copy">
+        <div class="reading-meta"><time datetime="2026-12-07">2026.12.07</time><a href="articles.html?topic=%E4%B8%AA%E4%BA%BA%E5%95%86%E4%B8%9A%E5%8C%96">个人商业化</a></div>
+        <h2><a class="reading-link" href="entry/knowledge-product.html">没有业务和自由现金流的一人公司，算什么公司？</a></h2>
+        <p class="reading-summary">离开职场后，我第一次从零验证一门生意。做了不少东西之后，我重新审视那条个人商业化公式，也开始追问什么样的业务能持续产生自由现金流。</p>
+      </div>
     </article><article class="reading-item" data-filter-item="聆风随笔">
-      <div class="reading-meta"><a href="articles.html?topic=%E8%81%86%E9%A3%8E%E9%9A%8F%E7%AC%94">#聆风随笔</a><time datetime="2026-12-07">2026.12.07</time></div>
-      <h2><a class="reading-link" href="https://mp.weixin.qq.com/s/MAvPNhPdPV8oMmbHkaW9RA" target="_blank" rel="noopener noreferrer">不要活在自己的黑暗森林里 <svg class="external-arrow" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11 11 5M5.5 5H11v5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h2>
-      <p class="reading-summary">从《三体》的黑暗森林说起，聊聊我们为什么会把迟来的回复读成敌意，又怎样通过求证和一点容错，避免把误会变成对抗。</p>
+      <div class="story-art"><img src="story-1.webp" width="534" height="352" alt="" loading="lazy"></div>
+      <div class="story-copy">
+        <div class="reading-meta"><time datetime="2026-12-07">2026.12.07</time><a href="articles.html?topic=%E8%81%86%E9%A3%8E%E9%9A%8F%E7%AC%94">聆风随笔</a></div>
+        <h2><a class="reading-link" href="https://mp.weixin.qq.com/s/MAvPNhPdPV8oMmbHkaW9RA" target="_blank" rel="noopener noreferrer">不要活在自己的黑暗森林里&nbsp;<svg class="external-arrow" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11 11 5M5.5 5H11v5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h2>
+        <p class="reading-summary">从《三体》的黑暗森林说起，聊聊我们为什么会把迟来的回复读成敌意，又怎样通过求证和一点容错，避免把误会变成对抗。</p>
+      </div>
     </article><article class="reading-item" data-filter-item="AI应用">
-      <div class="reading-meta"><a href="articles.html?topic=AI%E5%BA%94%E7%94%A8">#AI应用</a><time datetime="2026-11-20">2026.11.20</time></div>
-      <h2><a class="reading-link" href="https://mp.weixin.qq.com/s/SWCLZ3-9iavoiCwfd-PzJw" target="_blank" rel="noopener noreferrer">别抄模板了，工作台是自己长出来的 <svg class="external-arrow" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11 11 5M5.5 5H11v5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h2>
-      <p class="reading-summary">从关掉手机推送开始，我做了一个自己的个人工作台，把每天值得看的信息、读过的书和随手记下的想法串了起来。</p>
+      <div class="story-art"><img src="story-2.webp" width="534" height="352" alt="" loading="lazy"></div>
+      <div class="story-copy">
+        <div class="reading-meta"><time datetime="2026-11-20">2026.11.20</time><a href="articles.html?topic=AI%E5%BA%94%E7%94%A8">AI应用</a></div>
+        <h2><a class="reading-link" href="https://mp.weixin.qq.com/s/SWCLZ3-9iavoiCwfd-PzJw" target="_blank" rel="noopener noreferrer">别抄模板了，工作台是自己长出来的&nbsp;<svg class="external-arrow" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11 11 5M5.5 5H11v5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h2>
+        <p class="reading-summary">从关掉手机推送开始，我做了一个自己的个人工作台，把每天值得看的信息、读过的书和随手记下的想法串了起来。</p>
+      </div>
     </article><article class="reading-item" data-filter-item="小技巧">
-      <div class="reading-meta"><a href="articles.html?topic=%E5%B0%8F%E6%8A%80%E5%B7%A7">#小技巧</a><time datetime="2026-11-10">2026.11.10</time></div>
-      <h2><a class="reading-link" href="https://mp.weixin.qq.com/s/7dRm6VELiWJ8Qf_5N_Axpw" target="_blank" rel="noopener noreferrer">一套键鼠搞定 Win + Mac，AI 这方案真香！ <svg class="external-arrow" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11 11 5M5.5 5H11v5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h2>
-      <p class="reading-summary">我用一个 USB 切换器，让原来那套键盘和鼠标在 Windows 和 Mac 之间共用。还整理了选切换器时要留意的接口、供电和兼容问题。</p>
+      <div class="story-art"><img src="story-3.webp" width="534" height="352" alt="" loading="lazy"></div>
+      <div class="story-copy">
+        <div class="reading-meta"><time datetime="2026-11-10">2026.11.10</time><a href="articles.html?topic=%E5%B0%8F%E6%8A%80%E5%B7%A7">小技巧</a></div>
+        <h2><a class="reading-link" href="https://mp.weixin.qq.com/s/7dRm6VELiWJ8Qf_5N_Axpw" target="_blank" rel="noopener noreferrer">一套键鼠搞定 Win + Mac，AI 这方案真香！&nbsp;<svg class="external-arrow" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11 11 5M5.5 5H11v5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h2>
+        <p class="reading-summary">我用一个 USB 切换器，让原来那套键盘和鼠标在 Windows 和 Mac 之间共用。还整理了选切换器时要留意的接口、供电和兼容问题。</p>
+      </div>
     </article><article class="reading-item" data-filter-item="AI应用">
-      <div class="reading-meta"><a href="articles.html?topic=AI%E5%BA%94%E7%94%A8">#AI应用</a><time datetime="2026-10-30">2026.10.30</time></div>
-      <h2><a class="reading-link" href="https://mp.weixin.qq.com/s/bP4HLZzfTLIndUfXE0g_HQ" target="_blank" rel="noopener noreferrer">从“做出来”到“收到钱”：一份给普通人的 AI Skill 商业化指南 <svg class="external-arrow" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11 11 5M5.5 5H11v5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h2>
-      <p class="reading-summary">AI Skill 做好之后，去哪发布，怎么被有需求的人找到，又有哪些收费方式？我梳理了几种平台和变现路径，也聊到怎么用免费 Skill 带来咨询或服务机会。</p>
+      <div class="story-art"><img src="story-4.webp" width="534" height="352" alt="" loading="lazy"></div>
+      <div class="story-copy">
+        <div class="reading-meta"><time datetime="2026-10-30">2026.10.30</time><a href="articles.html?topic=AI%E5%BA%94%E7%94%A8">AI应用</a></div>
+        <h2><a class="reading-link" href="https://mp.weixin.qq.com/s/bP4HLZzfTLIndUfXE0g_HQ" target="_blank" rel="noopener noreferrer">从“做出来”到“收到钱”：一份给普通人的 AI Skill 商业化指南&nbsp;<svg class="external-arrow" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11 11 5M5.5 5H11v5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h2>
+        <p class="reading-summary">AI Skill 做好之后，去哪发布，怎么被有需求的人找到，又有哪些收费方式？我梳理了几种平台和变现路径，也聊到怎么用免费 Skill 带来咨询或服务机会。</p>
+      </div>
     </article><article class="reading-item" data-filter-item="个人商业化">
-      <div class="reading-meta"><a href="articles.html?topic=%E4%B8%AA%E4%BA%BA%E5%95%86%E4%B8%9A%E5%8C%96">#个人商业化</a><time datetime="2026-09-12">2026.09.12</time></div>
-      <h2><a class="reading-link" href="https://mp.weixin.qq.com/s/o9QNG3dZYUYArBsW_7m_Ng" target="_blank" rel="noopener noreferrer">从日常卡点到付费热门榜：我是如何把一个小问题做成 AI Skill 产品的？| 直播回顾 <svg class="external-arrow" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11 11 5M5.5 5H11v5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h2>
-      <p class="reading-summary">我拆解了两个上过付费热门榜的 Skill，聊怎么从找方向、挖天赋这样的日常卡点出发，把书里的方法拆成 AI 能直接执行的步骤。</p>
+      <div class="story-art"><img src="story-5.webp" width="534" height="352" alt="" loading="lazy"></div>
+      <div class="story-copy">
+        <div class="reading-meta"><time datetime="2026-09-12">2026.09.12</time><a href="articles.html?topic=%E4%B8%AA%E4%BA%BA%E5%95%86%E4%B8%9A%E5%8C%96">个人商业化</a></div>
+        <h2><a class="reading-link" href="https://mp.weixin.qq.com/s/o9QNG3dZYUYArBsW_7m_Ng" target="_blank" rel="noopener noreferrer">从日常卡点到付费热门榜：我是如何把一个小问题做成 AI Skill 产品的？| 直播回顾&nbsp;<svg class="external-arrow" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11 11 5M5.5 5H11v5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h2>
+        <p class="reading-summary">我拆解了两个上过付费热门榜的 Skill，聊怎么从找方向、挖天赋这样的日常卡点出发，把书里的方法拆成 AI 能直接执行的步骤。</p>
+      </div>
     </article><article class="reading-item" data-filter-item="AI应用">
-      <div class="reading-meta"><a href="articles.html?topic=AI%E5%BA%94%E7%94%A8">#AI应用</a><time datetime="2026-09-11">2026.09.11</time></div>
-      <h2><a class="reading-link" href="https://mp.weixin.qq.com/s/umALaF1lfYoETOhh7bfNaQ" target="_blank" rel="noopener noreferrer">OpenAI上线最新图像模型Images 2.5，实测下来有点意思...... <svg class="external-arrow" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11 11 5M5.5 5H11v5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h2>
-      <p class="reading-summary">我用 Images 2.5 分批生成了 30 张图，再拼成 GIF，看看动作和颜色能不能接上。还用同一张草图试了几种封面风格。</p>
+      <div class="story-art"><img src="story-6.webp" width="534" height="352" alt="" loading="lazy"></div>
+      <div class="story-copy">
+        <div class="reading-meta"><time datetime="2026-09-11">2026.09.11</time><a href="articles.html?topic=AI%E5%BA%94%E7%94%A8">AI应用</a></div>
+        <h2><a class="reading-link" href="https://mp.weixin.qq.com/s/umALaF1lfYoETOhh7bfNaQ" target="_blank" rel="noopener noreferrer">OpenAI上线最新图像模型Images 2.5，实测下来有点意思......&nbsp;<svg class="external-arrow" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11 11 5M5.5 5H11v5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h2>
+        <p class="reading-summary">我用 Images 2.5 分批生成了 30 张图，再拼成 GIF，看看动作和颜色能不能接上。还用同一张草图试了几种封面风格。</p>
+      </div>
     </article><article class="reading-item" data-filter-item="运营思维">
-      <div class="reading-meta"><a href="articles.html?topic=%E8%BF%90%E8%90%A5%E6%80%9D%E7%BB%B4">#运营思维</a><time datetime="2026-07-26">2026.07.26</time></div>
-      <h2><a class="reading-link" href="https://mp.weixin.qq.com/s/1YDfmaklqYEQnZwEmdZOgw" target="_blank" rel="noopener noreferrer">聊了100个客户都不下单？别傻了，问题出在你太&quot;想成交&quot; <svg class="external-arrow" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11 11 5M5.5 5H11v5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h2>
-      <p class="reading-summary">聊得好好的客户，为什么一谈合作就不回了？我翻了几段聊崩的对话，整理了怎么问清顾虑、给出可试的下一步，让客户更容易做决定。</p>
+      <div class="story-art"><img src="story-7.webp" width="534" height="352" alt="" loading="lazy"></div>
+      <div class="story-copy">
+        <div class="reading-meta"><time datetime="2026-07-26">2026.07.26</time><a href="articles.html?topic=%E8%BF%90%E8%90%A5%E6%80%9D%E7%BB%B4">运营思维</a></div>
+        <h2><a class="reading-link" href="https://mp.weixin.qq.com/s/1YDfmaklqYEQnZwEmdZOgw" target="_blank" rel="noopener noreferrer">聊了100个客户都不下单？别傻了，问题出在你太&quot;想成交&quot;&nbsp;<svg class="external-arrow" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11 11 5M5.5 5H11v5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h2>
+        <p class="reading-summary">聊得好好的客户，为什么一谈合作就不回了？我翻了几段聊崩的对话，整理了怎么问清顾虑、给出可试的下一步，让客户更容易做决定。</p>
+      </div>
     </article></div>
-        <p class="empty" data-filter-empty role="status" hidden>这个主题还没有公开文章。</p>
+        <div class="empty article-empty" data-filter-empty hidden><p>这个主题暂时没有文章</p>
+          <button type="button" class="text-link" data-filter-reset>查看全部</button>
+        </div>
     </section></main></div>
-  <footer class="wide-footer">
-    <p>© 2026 聆风</p>
-  </footer>
-  <div class="corner-tools">
-    <button type="button" class="back-to-top" aria-label="回到顶部" title="回到顶部" hidden><span aria-hidden="true">↑</span></button>
-    <div class="music-widget" hidden>
-      <button type="button" class="music-toggle" aria-label="音乐" aria-pressed="false" title="播放音乐">
-        <span aria-hidden="true">♪</span>
-      </button>
-      <div class="music-frame" aria-hidden="true" data-player="https://music.163.com/outchain/player?type=2&amp;id=3321299634&amp;auto=1&amp;height=66"></div>
-    </div>
-    <div class="mascot-dock">
-      <span class="mascot-sprite" aria-hidden="true">
+  <footer class="wide-footer"><div class="wrap footer-inner">
+    <span>© 2026 聆风 · Raymond</span>
+    <nav aria-label="其他栏目"><a href="about.html">关于我</a><a href="weekly.html">自由周报</a><a href="shelf.html">书影音</a><a href="feed.xml" class="rss" aria-label="RSS 订阅文章"><svg aria-hidden="true" class="ico i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9M6 19a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"/></svg>RSS</a><a href="mailto:heylingfeng@111.com">联系我</a></nav>
+    <div class="signature"><p>小步快跑，快速迭代</p>
+      <div class="mascot-dock">
+        <span class="mascot-sprite" aria-hidden="true">
       <img class="mascot-frames" src="mascot-run.webp" alt="" width="384" height="256" draggable="false">
     </span>
-      <button type="button" class="mascot-switch" aria-label="跑步光标" aria-pressed="false" hidden></button>
+        <button type="button" class="mascot-switch" aria-label="跑步光标" aria-pressed="false" hidden></button>
+      </div>
     </div>
+  </div></footer>
+  <div class="corner-tools">
+    <button type="button" class="back-to-top" aria-label="回到顶部" title="回到顶部" hidden><svg aria-hidden="true" class="ico i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V4m-7 7 7-7 7 7"/></svg></button>
   </div>
   <div class="mascot-cursor" aria-hidden="true" hidden>
     <span class="mascot-target"></span>

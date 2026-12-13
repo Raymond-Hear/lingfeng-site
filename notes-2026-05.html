@@ -3,30 +3,54 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026 年 5 月的随想 · 聆风的个人网站</title>
   <meta name="description" content="一些随手记下来的问题和想法。">
-  <meta name="theme-color" content="#fffefd">
+  <meta name="theme-color" content="#fcfbf6">
+  <meta name="author" content="聆风">
+  <link rel="canonical" href="https://lingfengya.cn/notes-2026-05.html">
+  <meta property="og:url" content="https://lingfengya.cn/notes-2026-05.html">
+  <meta property="og:title" content="2026 年 5 月的随想 · 聆风的个人网站">
+  <meta property="og:description" content="一些随手记下来的问题和想法。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:image" content="https://lingfengya.cn/hill.webp">
+  <link rel="alternate" type="application/rss+xml" title="聆风的文章" href="feed.xml">
   <link rel="icon" type="image/jpeg" href="profile.jpg">
-  <title>2026 年 5 月的随想 - 聆风的个人网站</title>
-  <link rel="stylesheet" href="site.css?v=6923c1294a70">
-  <link rel="stylesheet" href="notes.css?v=6af497c4fb22">
-  <script defer src="site.js?v=6af497c4fb22"></script>
+  <script src="theme.js?v=274eb1613747"></script>
+  <link rel="stylesheet" href="site.css?v=274eb1613747">
+  <link rel="stylesheet" href="notes.css?v=274eb1613747">
+  <link rel="stylesheet" href="article.css?v=274eb1613747">
+  <link rel="stylesheet" href="search.css?v=274eb1613747">
+  <script defer src="site.js?v=274eb1613747"></script>
+  <script defer src="search.js?v=274eb1613747"></script>
 </head>
 <body>
   <a href="#main" class="skip">跳到主要内容</a>
-  <header class="site-header"><div class="topbar">
-    <a class="wordmark" href="index.html" aria-label="聆风首页"><img src="profile.jpg" alt="" width="33" height="33">聆风</a>
-    <nav aria-label="主导航"><a href="works.html"><span aria-hidden="true">🧰</span>作品</a><a href="articles.html"><span aria-hidden="true">📝</span>文章</a><a href="notes.html" aria-current="location"><span aria-hidden="true">💭</span>随想</a><a href="weekly.html"><span aria-hidden="true">🗓️</span>自由周报</a><a href="journey.html"><span aria-hidden="true">🌱</span>商业化之路</a>
-      <details class="more-nav"><summary>更多</summary>
-        <div class="more-links"><a href="shelf.html"><span aria-hidden="true">🎧</span>书影音</a><a href="about.html"><span aria-hidden="true">👋</span>关于我</a></div>
+  <header class="site-header"><div class="wrap topbar">
+    <a class="wordmark" href="index.html" aria-label="聆风首页"><img src="profile.jpg" alt="" width="38" height="38">聆风</a>
+    <nav aria-label="主导航">
+      <div class="desktop-links"><a href="index.html">首页</a><a href="articles.html">文章</a><a href="works.html">作品</a><a href="notes.html" aria-current="location">随想</a><a href="journey.html">商业化之路</a></div>
+      <details class="more-nav"><summary aria-controls="more-links"><span>更多</span><svg aria-hidden="true" class="ico i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg><svg aria-hidden="true" class="ico i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h20M2 12h20M2 18h20"/></svg><span class="visually-hidden">栏目</span></summary>
+        <div class="more-links" id="more-links"><div><a href="index.html">首页</a><a href="articles.html">文章</a><a href="works.html">作品</a><a href="notes.html" aria-current="location">随想</a><a href="journey.html">商业化之路</a></div><a href="index.html#questions">沿着问题读</a><a href="about.html">关于我</a><a href="weekly.html">自由周报</a><a href="shelf.html">书影音</a></div>
       </details>
     </nav>
-    <button class="theme-toggle" hidden type="button" aria-label="切换深色模式"><span aria-hidden="true">☾</span></button>
+    <div class="tools">
+      <button class="search-toggle" type="button" hidden aria-label="搜索全站" title="搜索全站 (Ctrl / ⌘ + K)"><svg aria-hidden="true" class="ico i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7.2 7.2 0 1 1-14.4 0A7.2 7.2 0 0 1 17 10Zm-2 5 6 6"/></svg></button>
+      <button class="theme-toggle" hidden type="button" aria-label="切换深色模式"><svg aria-hidden="true" class="ico i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.7 14.3A9 9 0 0 1 9.7 3.2a9.1 9.1 0 1 0 11 11.1Z"/></svg><svg aria-hidden="true" class="ico i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg></button>
+      <div class="music-widget" hidden>
+        <button type="button" class="music-toggle" aria-label="音乐" aria-pressed="false" title="播放音乐">
+          <span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        </button>
+        <div class="music-frame" aria-hidden="true" data-player="https://music.163.com/outchain/player?type=2&amp;id=3321299634&amp;auto=1&amp;height=66"></div>
+      </div>
+    </div>
   </div></header>
-  <div class="shell"><main id="main"><section class="surface notes-stream">
-      <header class="page-intro"><a class="text-link back" href="index.html">← 返回动态</a>
+  <div class="shell" data-section="notes"><main id="main"><section class="surface notes-stream">
+      <header class="page-intro"><a class="text-link back" href="index.html">← 返回首页</a>
         <h1>随想</h1><p>一些随手记下来的问题和想法。</p>
         
       </header>
+      
       <div class="notes-period"><h2>2026 年 5 月</h2>
         <details class="notes-archive"><summary>按月浏览</summary>
           <nav aria-label="选择随想月份"><div class="notes-year"><strong>2026</strong>
@@ -242,28 +266,21 @@ API Key保留在本地浏览器，安全无隐私风险
         <a class="text-link" href="notes-2026-06.html">← 2026 年 6 月</a>
         <a class="text-link older-notes" href="notes-2026-04.html">2026 年 4 月 →</a>
       </nav>
-    </section></main><aside class="side">
-    <section class="focus-panel"><h2><span class="focus-dot" aria-hidden="true"></span>最近在做</h2><p>我在琢磨，一个自己用得顺手的工具，怎么找到同样需要它的人。</p><a href="journey.html" class="text-link">看我的商业化之路 <span aria-hidden="true">↗</span></a></section>
-    <nav class="side-links" aria-label="浏览栏目"><h2>随便逛逛</h2>
-      <a href="works.html"><span><strong>作品</strong><small>我做的网站、工具和表情包</small></span><span aria-hidden="true">↗</span></a><a href="articles.html"><span><strong>文章</strong><small>写完整的文章</small></span><span aria-hidden="true">↗</span></a><a href="weekly.html"><span><strong>自由周报</strong><small>一周的记录</small></span><span aria-hidden="true">↗</span></a><a href="shelf.html"><span><strong>书影音</strong><small>读过、听过、看过的</small></span><span aria-hidden="true">↗</span></a>
-    </nav>
-    <p class="side-credit">© 2026 聆风</p>
-  </aside></div>
-  
-  <div class="corner-tools">
-    <button type="button" class="back-to-top" aria-label="回到顶部" title="回到顶部" hidden><span aria-hidden="true">↑</span></button>
-    <div class="music-widget" hidden>
-      <button type="button" class="music-toggle" aria-label="音乐" aria-pressed="false" title="播放音乐">
-        <span aria-hidden="true">♪</span>
-      </button>
-      <div class="music-frame" aria-hidden="true" data-player="https://music.163.com/outchain/player?type=2&amp;id=3321299634&amp;auto=1&amp;height=66"></div>
-    </div>
-    <div class="mascot-dock">
-      <span class="mascot-sprite" aria-hidden="true">
+    </section></main></div>
+  <footer class="wide-footer"><div class="wrap footer-inner">
+    <span>© 2026 聆风 · Raymond</span>
+    <nav aria-label="其他栏目"><a href="about.html">关于我</a><a href="weekly.html">自由周报</a><a href="shelf.html">书影音</a><a href="feed.xml" class="rss" aria-label="RSS 订阅文章"><svg aria-hidden="true" class="ico i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9M6 19a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"/></svg>RSS</a><a href="mailto:heylingfeng@111.com">联系我</a></nav>
+    <div class="signature"><p>小步快跑，快速迭代</p>
+      <div class="mascot-dock">
+        <span class="mascot-sprite" aria-hidden="true">
       <img class="mascot-frames" src="mascot-run.webp" alt="" width="384" height="256" draggable="false">
     </span>
-      <button type="button" class="mascot-switch" aria-label="跑步光标" aria-pressed="false" hidden></button>
+        <button type="button" class="mascot-switch" aria-label="跑步光标" aria-pressed="false" hidden></button>
+      </div>
     </div>
+  </div></footer>
+  <div class="corner-tools">
+    <button type="button" class="back-to-top" aria-label="回到顶部" title="回到顶部" hidden><svg aria-hidden="true" class="ico i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V4m-7 7 7-7 7 7"/></svg></button>
   </div>
   <div class="mascot-cursor" aria-hidden="true" hidden>
     <span class="mascot-target"></span>

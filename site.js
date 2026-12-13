@@ -14,10 +14,13 @@ let preference = savedTheme();
 
 function applyTheme(theme) {
   const dark = theme === 'dark';
-  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#211918' : '#fffefd');
+  const root = document.documentElement;
+  root.setAttribute('data-theme-switching', '');
+  root.dataset.theme = dark ? 'dark' : 'light';
+  requestAnimationFrame(() => requestAnimationFrame(() => root.removeAttribute('data-theme-switching')));
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#10211f' : '#fcfbf6');
   toggle.setAttribute('aria-label', dark ? '切换浅色模式' : '切换深色模式');
-  toggle.firstElementChild.textContent = dark ? '☀' : '☾';
+  toggle.title = toggle.getAttribute('aria-label');
 }
 
 applyTheme(preference ?? (colorPreference.matches ? 'dark' : 'light'));
@@ -53,7 +56,7 @@ function initializeWeChat(item, signal) {
     if (event.pointerType === 'mouse') show(true);
   });
   item.addEventListener('pointerleave', () => {
-    if (!pinned) show(false);
+    if (!pinned && !card.contains(document.activeElement)) show(false);
   });
   button.addEventListener('click', () => {
     if (pinned) close();
@@ -66,7 +69,11 @@ function initializeWeChat(item, signal) {
     if (!item.contains(event.target)) close();
   }, { signal });
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') close();
+    if (event.key !== 'Escape' || event.defaultPrevented || card.hidden) return;
+    close();
+    if (item.contains(document.activeElement) || document.activeElement === document.body) {
+      button.focus({ preventScroll: true });
+    }
   }, { signal });
   item.addEventListener('focusout', (event) => {
     if (event.relatedTarget && !item.contains(event.relatedTarget)) close();
@@ -78,28 +85,97 @@ function initializeFilter(region, signal) {
   const buttons = [...menu.querySelectorAll('button')];
   const items = [...region.querySelectorAll('[data-filter-item]')];
   const empty = region.querySelector('[data-filter-empty]');
+  const status = region.querySelector('[data-filter-status]');
   const parameter = menu.dataset.filterMenu;
+  const pathname = location.pathname;
 
   function updateFilter() {
+    if (location.pathname !== pathname) return;
     const value = new URL(location.href).searchParams.get(parameter) ?? '';
-    const active = buttons.some((button) => button.dataset.filter === value) ? value : '';
+    const active = (parameter === 'topic' || buttons.some((button) => button.dataset.filter === value)) ? value : '';
     for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.filter === active));
-    for (const item of items) item.hidden = active !== '' && item.dataset.filterItem !== active;
-    if (empty) empty.hidden = items.some((item) => !item.hidden);
+    const visible = items.filter((item) => {
+      item.hidden = active !== '' && item.dataset.filterItem !== active;
+      return !item.hidden;
+    }).length;
+    if (empty) empty.hidden = visible !== 0;
+    if (status) status.textContent = active ? `「${active}」有 ${visible} 篇文章` : `共 ${visible} 篇文章`;
+  }
+
+  function selectFilter(value) {
+    const url = new URL(location.href);
+    if (value) url.searchParams.set(parameter, value);
+    else url.searchParams.delete(parameter);
+    if (url.href !== location.href) history.pushState(null, '', url);
+    updateFilter();
   }
 
   menu.addEventListener('click', (event) => {
     const button = event.target.closest('button[data-filter]');
-    if (!button || button.getAttribute('aria-pressed') === 'true') return;
-    const url = new URL(location.href);
-    if (button.dataset.filter) url.searchParams.set(parameter, button.dataset.filter);
-    else url.searchParams.delete(parameter);
-    history.pushState(null, '', url);
-    updateFilter();
+    if (button && button.getAttribute('aria-pressed') !== 'true') selectFilter(button.dataset.filter);
+  });
+  empty?.querySelector('[data-filter-reset]')?.addEventListener('click', () => {
+    selectFilter('');
+    buttons[0].focus({ preventScroll: true });
   });
   window.addEventListener('popstate', updateFilter, { signal });
   updateFilter();
   menu.hidden = false;
+}
+
+function initializeShareReveal(signal) {
+  const section = document.getElementById('shares');
+  if (!section || reducedMotion.matches || location.hash ||
+      typeof IntersectionObserver !== 'function' || typeof Element.prototype.animate !== 'function') return;
+
+  const rows = [...section.querySelectorAll('[data-reveal]')].filter(
+    (row) => row.getBoundingClientRect().top >= window.innerHeight && !row.contains(document.activeElement)
+  );
+  if (!rows.length) return;
+  const animations = new Map();
+
+  function reveal(row, delay) {
+    const pending = row.hasAttribute('data-pending');
+    row.removeAttribute('data-pending');
+    observer.unobserve(row);
+    animations.get(row)?.cancel();
+    animations.delete(row);
+    if (!pending || delay === undefined || reducedMotion.matches) return;
+
+    const animation = row.firstElementChild.animate(
+      [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'translateY(0)' }],
+      { duration: 200, delay, easing: 'ease-out', fill: 'backwards' }
+    );
+    animations.set(row, animation);
+    animation.onfinish = () => animations.delete(row);
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    const entering = new Set(entries.filter((entry) => entry.intersectionRatio >= 0.15).map((entry) => entry.target));
+    let index = 0;
+    for (const row of rows) {
+      if (entering.has(row) && row.hasAttribute('data-pending')) reveal(row, Math.min(index++, 2) * 50);
+    }
+  }, { threshold: 0.15 });
+
+  function revealAll() {
+    for (const row of rows) reveal(row);
+  }
+
+  section.addEventListener('focusin', (event) => {
+    const row = event.target.closest('[data-reveal]');
+    if (row) reveal(row);
+  }, { signal });
+  window.addEventListener('hashchange', revealAll, { signal });
+  reducedMotion.addEventListener('change', (event) => {
+    if (event.matches) revealAll();
+  }, { signal });
+  signal.addEventListener('abort', revealAll, { once: true });
+
+  for (const row of rows) {
+    observer.observe(row);
+    row.setAttribute('data-pending', '');
+  }
 }
 
 let pageInteractions;
@@ -108,8 +184,8 @@ function initializePageInteractions() {
   pageInteractions?.abort();
   pageInteractions = new AbortController();
   const { signal } = pageInteractions;
-  const more = document.querySelector('.more-nav');
-  if (more) {
+  for (const more of document.querySelectorAll('.more-nav, .notes-archive')) {
+
     document.addEventListener('pointerdown', (event) => {
       if (more.open && !more.contains(event.target)) more.open = false;
     }, { signal });
@@ -118,6 +194,7 @@ function initializePageInteractions() {
     });
     more.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && more.open) {
+        event.preventDefault();
         more.open = false;
         more.querySelector('summary').focus();
       }
@@ -126,11 +203,35 @@ function initializePageInteractions() {
       if (event.target.closest('a')) more.open = false;
     });
   }
+  for (const book of document.querySelectorAll('.notebook')) {
+    const pages = book.querySelectorAll('figure');
+    if (pages.length < 2) continue;
+    const controls = book.querySelector('.flip');
+    controls.hidden = false;
+    let current = 0;
+    controls.querySelectorAll('button').forEach((button, i) => {
+      button.addEventListener('click', () => {
+        pages[current].hidden = true;
+        current = (current + pages.length + (i ? 1 : -1)) % pages.length;
+        const page = pages[current];
+        page.hidden = false;
+        if (!reducedMotion.matches) page.animate?.(
+          [{opacity: .4, transform: 'translateX(' + (i ? 8 : -8) + 'px)'}, {opacity:1, transform:'none'}],
+          {duration:240, easing:'ease-out'});
+      });
+    });
+  }
+  for (const route of document.querySelectorAll('.paths details')) {
+    route.addEventListener('toggle', () => {
+      if (route.open && route.getBoundingClientRect().top < 0) route.scrollIntoView({block:'start'});
+    });
+  }
   document.querySelectorAll('.wechat').forEach((item) => initializeWeChat(item, signal));
   document.querySelectorAll('[data-filter-region]').forEach((region) => initializeFilter(region, signal));
 }
 
 initializePageInteractions();
+initializeShareReveal(pageInteractions.signal);
 
 const backToTop = document.querySelector('.back-to-top');
 if (backToTop) {
@@ -159,7 +260,7 @@ function initializeMusic() {
   const preferenceKey = 'lingfeng-site-music';
 
   function updatePlayer(enabled) {
-    document.removeEventListener('click', startOnPageClick, true);
+
     if (enabled) {
       const frame = document.createElement('iframe');
       frame.title = '网易云音乐播放器';
@@ -175,14 +276,9 @@ function initializeMusic() {
     try { sessionStorage.setItem(preferenceKey, enabled ? 'on' : 'off'); } catch {}
   }
 
-  function startOnPageClick(event) {
-    if (event.isTrusted && !button.contains(event.target)) updatePlayer(true);
-  }
-
   let preference;
   try { preference = sessionStorage.getItem(preferenceKey); } catch {}
   if (preference === 'on') updatePlayer(true);
-  else if (preference !== 'off') document.addEventListener('click', startOnPageClick, true);
   button.addEventListener('click', () => {
     updatePlayer(!slot.firstElementChild);
   });
@@ -201,11 +297,11 @@ function initializeMascot() {
   const runner = cursor.querySelector('.mascot-runner');
   const sprite = runner.querySelector('.mascot-sprite');
   const heart = runner.querySelector('.mascot-heart');
-  const mouse = matchMedia('(any-pointer: fine) and (any-hover: hover)');
+  const mouse = matchMedia('(any-pointer: fine) and (any-hover: hover) and (min-width: 801px)');
   const nativeControls = 'input, textarea, select, [contenteditable]:not([contenteditable="false"]), .mascot-switch, .music-widget';
   const storageKey = 'lingfeng-mascot-cursor';
 
-  let preferred = true;
+  let preferred = false;
   let ready = false;
   let enabled = false;
   let frame = 0;
@@ -215,7 +311,7 @@ function initializeMascot() {
   let jump;
   let pop;
 
-  try { preferred = localStorage.getItem(storageKey) !== 'off'; } catch {}
+  try { preferred = localStorage.getItem(storageKey) === 'on'; } catch {}
 
   function hide() {
     cancelAnimationFrame(frame);
@@ -328,18 +424,24 @@ function initializeSiteNavigation() {
 
   const wordmark = document.querySelector('.wordmark');
   const siteRoot = new URL('.', wordmark.href);
-  const description = document.querySelector('meta[name="description"]');
+  const meta = 'meta[name="robots"], meta[name="description"], link[rel="canonical"], meta[property^="og:"]';
   let shell = document.querySelector('.shell');
   let nav = document.querySelector('.site-header nav');
   let footer = document.querySelector('.wide-footer');
   let renderedPath = location.pathname;
   let pending;
   const scrollPositions = new Map();
+  const questions = new Map();
+  function rememberPage() {
+    scrollPositions.set(renderedPath, window.scrollY);
+    const routes = [...document.querySelectorAll('.paths details')];
+    if (routes.length) questions.set(renderedPath, routes.findIndex(item => item.open));
+  }
 
   // These elements stay mounted even when the URL moves in or out of /entry/.
   wordmark.href = wordmark.href;
   document.querySelectorAll('head link[href]').forEach((link) => { link.href = link.href; });
-  document.querySelectorAll('.wordmark img, .corner-tools img, .mascot-cursor img').forEach((image) => {
+  document.querySelectorAll('.wordmark img, .mascot-dock img, .mascot-cursor img').forEach((image) => {
     image.src = image.src;
   });
 
@@ -349,18 +451,32 @@ function initializeSiteNavigation() {
     return path === '' || /^(?:entry\/)?[\w-]+\.html$/.test(path);
   }
 
+  // pushState does not update CSS :target. Mirror the active fragment for
+  // note highlighting and for fragment changes on a mounted page.
+  function markFragment() {
+    document.querySelector('[data-fragment]')?.removeAttribute('data-fragment');
+    if (!location.hash) return;
+    let target;
+    try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch {}
+    target?.setAttribute('data-fragment','');
+    return target;
+  }
+  window.addEventListener('hashchange', markFragment);
+  markFragment();
+
   function scrollToPage(url, restore) {
+    const target = markFragment();
     const saved = restore ? scrollPositions.get(url.pathname) : undefined;
     if (saved !== undefined) {
       window.scrollTo({ top: saved, behavior: 'instant' });
       return;
     }
 
-    let target;
-    if (url.hash) {
-      try { target = document.getElementById(decodeURIComponent(url.hash.slice(1))); } catch {}
+    if (target) {
+      target.scrollIntoView({ behavior: 'instant' });
+      if (!target.matches('a,button,input')) target.tabIndex = -1;
+      target.focus({ preventScroll: true });
     }
-    if (target) target.scrollIntoView({ behavior: 'instant' });
     else window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
@@ -368,7 +484,7 @@ function initializeSiteNavigation() {
     pending?.abort();
     const request = new AbortController();
     pending = request;
-    if (restore) scrollPositions.set(renderedPath, window.scrollY);
+    if (restore) rememberPage();
 
     try {
       const response = await fetch(url, { signal: request.signal });
@@ -379,33 +495,48 @@ function initializeSiteNavigation() {
 
       const html = await response.text();
       if (request.signal.aborted) return;
-      const page = new DOMParser().parseFromString(html, 'text/html');
-      const nextShell = page.querySelector('.shell');
-      const nextNav = page.querySelector('.site-header nav');
+      // Avoid loading images against the previous page's base URL.
+      const page = document.createElement('template');
+      page.innerHTML = html;
+      const fragment = page.content;
+      const nextShell = fragment.querySelector('.shell');
+      const nextNav = fragment.querySelector('.site-header nav');
       const nextMain = nextShell?.querySelector('#main');
       if (!nextMain || !nextNav) throw new Error('Page layout unavailable');
 
       if (!restore) {
-        scrollPositions.set(renderedPath, window.scrollY);
+        rememberPage();
         history.pushState(null, '', url);
       }
 
       // Only replace the page content and links. Moving the music iframe reloads it.
       shell.replaceWith(nextShell);
       nav.replaceWith(nextNav);
-      wordmark.ariaCurrent = page.querySelector('.wordmark')?.ariaCurrent ?? null;
+      wordmark.ariaCurrent = fragment.querySelector('.wordmark')?.ariaCurrent ?? null;
+      const dock = footer?.querySelector('.mascot-dock');
       footer?.remove();
-      footer = page.querySelector('.wide-footer');
+      footer = fragment.querySelector('.wide-footer');
+      if (dock) footer?.querySelector('.mascot-dock')?.replaceWith(dock);
       if (footer) nextShell.after(footer);
       shell = nextShell;
       nav = nextNav;
       renderedPath = url.pathname;
-      document.title = page.title;
-      description.content = page.querySelector('meta[name="description"]')?.content ?? '';
+      document.title = fragment.querySelector('title').textContent;
+      document.head.querySelectorAll(meta).forEach(node => node.remove());
+      document.head.append(...fragment.querySelectorAll(meta));
+      if (!reducedMotion.matches && !restore && !url.hash) {
+        nextMain.animate?.([{ opacity: .65, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 225, easing: 'ease-out' });
+      }
+      if (restore && questions.has(renderedPath)) {
+        nextMain.querySelectorAll('.paths details').forEach((item, i) => {
+          item.open = i === questions.get(renderedPath);
+        });
+      }
       initializePageInteractions();
       nextMain.tabIndex = -1;
       nextMain.focus({ preventScroll: true });
       scrollToPage(url, restore);
+      initializeShareReveal(pageInteractions.signal);
     } catch (error) {
       if (!request.signal.aborted) location.assign(url);
     } finally {

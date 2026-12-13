@@ -61,3 +61,26 @@
 .notes-pager { display: flex; flex-wrap: wrap; gap: 8px 16px; padding: 16px var(--notes-gutter); }
 .older-notes { margin-inline-start: auto; }
 .notes-other h2 { padding: 18px var(--notes-gutter); }
+
+.shell[data-section=notes] main { max-width:790px }
+.notes-stream,.notes-other { --notes-gutter:0px }
+.notes-archive nav { position:relative; padding:12px 20px 20px; box-shadow:none }
+.notes-year a { display:inline-block }
+.notes-year a[aria-current=page] { background:var(--soft) }
+.notes-period { background:transparent; border-bottom:2px solid var(--accent) }
+.notes-archive summary::after { content:' ＋' }
+.notes-archive[open] summary::after { content:' －' }
+.jike-note { padding:32px 0 36px }
+.jike-note:is(:target,[data-fragment]) { background:var(--soft); box-shadow:0 0 0 12px var(--soft) }
+.jike-byline time { color:var(--accent) }
+.jike-text { font-size:17px; line-height:1.95; margin-top:15px }
+@media(max-width:680px) {
+ .notes-period h2 { font-size:18px; margin-right:110px }
+ .notes-archive nav { padding:8px }
+ .notes-archive summary { font-size:14px }
+ .jike-text { font-size:16px }
+ .notes-pager a { font-size:13px }
+}
+.notes-stream .notebook { margin:0 0 38px }
+.notes-stream .notebook blockquote { font-size:18px }
+.notes-stream .notebook figure { min-height:0 }
